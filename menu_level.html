@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peta Misi - Roky School Trash</title>
+  <link rel="stylesheet" href="assets/css/menu-level.css">
+  <link rel="stylesheet" href="assets/css/settings.css">
+</head>
+<body>
+  <main class="map">
+    <div class="map-shade"></div>
+    <header class="map-header">
+      <div class="coin-board"><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/Koin_New.png" alt=""><span>COINS</span><strong id="coinCount">0</strong></div>
+      <div class="map-actions">
+        <a href="index.html" class="image-action home-action" aria-label="Home"><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/1-removebg-preview.png" alt="Home"></a>
+        <button class="image-action sound-action" id="soundButton" aria-label="Sound">
+          <img id="soundImage" src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/5-removebg-preview.png" alt="">
+          <span id="soundIcon">♪</span>
+        </button>
+        <button class="settings-trigger" data-settings-button aria-label="Pengaturan"><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/4-removebg-preview.png" alt=""></button>
+      </div>
+    </header>
+    <section class="map-title"><h1>Bersihkan Sekolah</h1><p>Selesaikan ruangan secara berurutan untuk membuka level berikutnya.</p></section>
+    <div class="path-line"></div>
+    <section class="level-nodes" id="levelNodes"></section>
+    <img class="korokos-art pak-bima-art" src="assets/image/ASSET_GAMBAR_GAME_ROKY/Karakter/Pak_Bima_New.png" alt="Pak Bima">
+    <button class="exchange" id="exchangeMapButton"><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/BUTTON_TUKAR_KOIN (1).png" alt="Tukar koin"></button>
+    <div class="progress-note" id="progressNote"></div>
+  </main>
+  <div class="map-modal" id="exchangeMapModal">
+    <section class="exchange-card">
+      <button class="map-modal-close" aria-label="Tutup">×</button>
+      <img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/Asset, Kunci.png" alt="Kunci">
+      <h2>Tukar Koin</h2>
+      <p>Tukarkan 50 koin setelah menyelesaikan seluruh level untuk mendapatkan kunci.</p>
+      <strong id="exchangeMapStatus"></strong>
+      <button class="exchange-confirm" id="exchangeMapConfirm">TUKAR 50 KOIN</button>
+    </section>
+  </div>
+  <audio id="bgm" loop src="assets/image/ASSET_GAMBAR_GAME_ROKY/Audio/sound utama 1.mp3"></audio>
+  <audio id="clickSfx" src="assets/image/ASSET_GAMBAR_GAME_ROKY/Audio/audio pop up klik button.mp3"></audio>
+  <script src="assets/js/fullscreen-helper.js"></script>
+  <script src="assets/js/menu-level.js"></script>
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>

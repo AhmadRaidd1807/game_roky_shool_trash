@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerita - Roky School Trash</title>
+  <link rel="stylesheet" href="assets/css/story.css">
+  <link rel="stylesheet" href="assets/css/settings.css">
+</head>
+<body>
+  <main class="novel" id="novel">
+    <div class="scene-image" id="sceneImage"></div>
+    <div class="scene-shade"></div>
+    <header>
+      <button id="skipButton">LEWATI »</button>
+      <button class="settings-trigger" data-settings-button aria-label="Pengaturan"><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/4-removebg-preview.png" alt=""></button>
+      <button class="story-sound" id="soundButton" aria-label="Sound">
+        <img id="soundImage" src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/5-removebg-preview.png" alt="">
+        <span id="storySoundState">♪</span>
+      </button>
+    </header>
+    <section class="dialogue">
+      <div class="speaker" id="speaker">Narator</div>
+      <p id="dialogueText"></p>
+      <div class="dialogue-actions"><span id="progressText"></span><button id="nextButton">LANJUT ▶</button></div>
+    </section>
+  </main>
+  <audio id="bgm" loop></audio>
+  <script src="assets/js/fullscreen-helper.js"></script>
+  <script src="assets/js/story.js"></script>
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>

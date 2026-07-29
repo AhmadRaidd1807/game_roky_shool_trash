@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132a22">
+  <title>Roky School Trash</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/settings.css">
+</head>
+<body>
+  <main class="home">
+    <video class="home-video" autoplay muted loop playsinline preload="auto" poster="assets/image/ASSET_GAMBAR_GAME_ROKY/Halaman Awal Game.png" aria-hidden="true">
+      <source src="assets/image/ASSET_GAMBAR_GAME_ROKY/animas_video_halaman_awal.mp4" type="video/mp4">
+    </video>
+    <div class="home-shade"></div>
+    <header class="home-header">
+      <div class="coin-chip"><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/Koin_New.png" alt=""><span>COINS</span><strong id="coinCount">0</strong></div>
+      <div class="home-top-actions">
+        <button class="settings-trigger" data-modal="settingsModal" aria-label="Pengaturan"><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/4-removebg-preview.png" alt=""></button>
+        <button class="round-button asset-icon-button" id="soundToggle" aria-label="Matikan atau nyalakan suara">
+          <img id="soundImage" src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/5-removebg-preview.png" alt="">
+          <span id="soundState">♪</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="home-content">
+      <h1 class="sr-only">Roky School Trash</h1>
+      <p class="mission">Bersihkan lima area sekolah, kumpulkan 50 koin, dan selamatkan Roky dari Korokos.</p>
+      <div class="primary-actions">
+        <button class="game-button play" id="playButton"><span>▶</span> MULAI PERMAINAN</button>
+        <button class="game-button story" id="storyButton"><span>▣</span> LIHAT PROLOG</button>
+      </div>
+    </section>
+
+    <nav class="home-menu" aria-label="Menu utama">
+      <button class="menu-button" data-modal="charactersModal"><b>👥</b><span>INFORMASI<small>Kenali karakter</small></span></button>
+      <button class="menu-button" data-modal="exchangeModal"><b>🔑</b><span>TUKAR KOIN<small>Bebaskan Roky</small></span></button>
+      <button class="menu-button" data-modal="settingsModal"><b>⚙</b><span>PENGATURAN<small>Audio & layar</small></span></button>
+    </nav>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal wide" id="charactersModal" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Tutup">×</button>
+      <p class="modal-kicker">TOKOH PETUALANGAN</p>
+      <h2>Kenali Karakter</h2>
+      <div class="character-grid">
+        <article><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Karakter/Roky_No_BG.png" alt="Roky"><div><h3>Roky</h3><b>Yang Diselamatkan</b><p>Siswa yang awalnya malas menjaga kebersihan dan kemudian menyesali perbuatannya.</p></div></article>
+        <article><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Karakter/Levi_New-removebg-preview.png" alt="Levi"><div><h3>Levi</h3><b>Karakter Pemain</b><p>Siswa rajin, disiplin, berani, dan peduli terhadap lingkungan sekolah.</p></div></article>
+        <article><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Karakter/Korokos-removebg-preview.png" alt="Korokos"><div><h3>Korokos</h3><b>Monster Sampah</b><p>Monster yang lahir dari tumpukan sampah. Kekuatannya melemah saat sekolah menjadi bersih.</p></div></article>
+        <article><img src="assets/image/ASSET_GAMBAR_GAME_ROKY/Karakter/Pak_Bima_New.png" alt="Pak Bima"><div><h3>Pak Bima</h3><b>Penjaga & Mentor</b><p>Penjaga sekolah bijaksana yang mengetahui legenda Korokos dan membimbing Levi.</p></div></article>
+      </div>
+    </section>
+
+    <section class="modal" id="settingsModal" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Tutup">×</button>
+      <p class="modal-kicker">PENGATURAN</p>
+      <h2>Audio & Tampilan</h2>
+      <label class="setting"><span>Musik BGM</span><input id="bgmVolume" type="range" min="0" max="100" value="40"></label>
+      <label class="setting"><span>Efek Suara</span><input id="sfxVolume" type="range" min="0" max="100" value="75"></label>
+      <button class="modal-button" id="fullscreenButton">⛶ Layar Penuh</button>
+      <button class="modal-button danger" id="resetButton">Hapus Progres</button>
+    </section>
+
+    <section class="modal exchange" id="exchangeModal" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Tutup">×</button>
+      <img class="key-art" src="assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/Asset, Kunci.png" alt="Kunci kurungan">
+      <p class="modal-kicker">TOKO PAK BIMA</p>
+      <h2>Kunci Kurungan</h2>
+      <p>Tukarkan 50 koin setelah seluruh level selesai untuk membebaskan Roky.</p>
+      <div class="price"><span>HARGA</span><strong>50 KOIN</strong></div>
+      <button class="modal-button primary" id="exchangeButton">TUKAR KOIN</button>
+      <small id="exchangeNote"></small>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <audio id="bgm" loop src="assets/image/ASSET_GAMBAR_GAME_ROKY/Audio/sound utama 1.mp3"></audio>
+  <audio id="clickSfx" src="assets/image/ASSET_GAMBAR_GAME_ROKY/Audio/audio pop up klik button.mp3"></audio>
+  <script src="assets/js/fullscreen-helper.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

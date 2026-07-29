@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 2 - Lab Komputer</title>
+  <link rel="stylesheet" href="../assets/css/level-game.css">
+  <link rel="stylesheet" href="../assets/css/settings.css">
+</head>
+<body data-level="2">
+  <div class="game-page">
+    <header class="hud">
+      <a class="hud-button menu-level-asset" href="../menu_level.html" aria-label="Kembali ke menu level"><img src="../assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/7-removebg-preview.png" alt=""></a>
+      <div class="mission-title"><small id="levelLabel">LEVEL</small><strong id="roomLabel">Ruangan</strong></div>
+      <div class="progress-box"><span>Kebersihan</span><div class="progress-track"><i id="progressBar"></i></div><strong id="progressText">0/0</strong></div>
+      <div class="timer" id="timerBox">⏱ <span id="timerText">01:00</span></div>
+      <div class="coins">● <span id="coinText">0</span></div>
+    </header>
+    <main class="play-area" id="playArea">
+      <div class="room"><div class="windows"></div><div class="room-name">LAB KOMPUTER</div><div id="furniture"></div></div>
+      <div class="objects-layer" id="objectsLayer"></div>
+      <aside class="task-panel"><h2>📋 Daftar Tugas</h2><ul class="task-list" id="taskList"></ul></aside>
+      <div class="tool-tray" id="toolTray"></div><div class="hint">Pilih alat yang sesuai, lalu klik objek. Objek tanpa tanda alat dapat langsung dirapikan.</div><div class="danger-overlay"></div>
+    </main>
+  </div>
+  <div class="overlay open" id="briefOverlay"><section class="dialog"><div class="dialog-icon">🖥️</div><h1 id="briefTitle"></h1><p>Selesaikan seluruh tugas sebelum waktu <strong id="briefTime"></strong> habis.</p><ul class="brief-list" id="briefTasks"></ul><div class="tool-summary" id="briefTools"></div><button class="action" id="startButton">Mulai Level</button></section></div>
+  <div class="overlay" id="pauseOverlay"><section class="dialog"><div class="dialog-icon">⏸️</div><h1>Permainan Dijeda</h1><button class="action" id="resumeButton">Lanjutkan</button></section></div>
+  <div class="overlay" id="resultOverlay"><section class="dialog"><div class="dialog-icon" id="resultIcon"></div><h1 id="resultTitle"></h1><p id="resultMessage"></p><span class="reward" id="rewardText"></span><div class="dialog-actions"><a class="action secondary" href="../menu_level.html">Menu Level</a><a class="action" id="nextButton" href="#"></a></div></section></div>
+  <button class="hud-button" id="pauseButton" style="position:fixed;right:16px;bottom:16px;z-index:40" aria-label="Jeda">Ⅱ</button><div class="toast" id="toast"></div>
+  <button class="settings-trigger level-settings" data-settings-button aria-label="Pengaturan"><img src="../assets/image/ASSET_GAMBAR_GAME_ROKY/Asset Fitur/4-removebg-preview.png" alt=""></button>
+  <script src="../assets/js/fullscreen-helper.js"></script>
+  <script src="../assets/js/level-engine.js"></script>
+  <script src="../assets/js/settings.js"></script>
+</body>
+</html>
