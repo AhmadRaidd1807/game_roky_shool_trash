@@ -54,12 +54,30 @@ const TOOL_IMAGES = {
 };
 
 const LEVI = {
-  base: "Karakter/Levi-berbagai gerakan untuk top move down/",
-  idle: "73400-removebg-preview.png",
-  down: ["mundur_kaki_kanan.png", "mundur_kaki_kiri.png"],
-  left: ["73406-removebg-preview.png", "73417-removebg-preview.png"],
-  up: ["maju_kaki_kanan.png", "maju_kaki_kiri.png"],
-  right: ["73435-removebg-preview.png", "73419-removebg-preview.png"]
+  base: "Karakter/Gerak_Karakter_Levi_Terbaru/",
+  idle: "tegak_belakang-removebg-preview.png",
+  idleByDirection: {
+    down: "tegak_belakang-removebg-preview.png",
+    left: "tegak_kiri-removebg-preview.png",
+    up: "tegak_depan-removebg-preview.png",
+    right: "tegak_kanan-removebg-preview.png"
+  },
+  down: [
+    "7. Roky menghadap ke belakang ( tombol s ), kaki kanan di depan.png",
+    "8. Roky menghadap ke belakang ( tombol s ) , kaki kiri di depan.png"
+  ],
+  left: [
+    "3. Roky menghadap ke kiri ( tombol a ), kaki kanan di depan.png",
+    "4. Roky menghadap ke kiri ( tombol a ), kaki kiri di depan.png"
+  ],
+  up: [
+    "5. Roky menghadap ke depan ( tombol w ), kaki kanan di depan.png",
+    "6. Roky menghadap ke depan ( tombol w ) , kaki kiri di depan.png"
+  ],
+  right: [
+    "1. Roky menghadap ke kanan ( tombol d ), kaki kanan di depan.png",
+    "2. Levi menghadap ke kanan ( tombol d ), kaki kiri di depan.png"
+  ]
 };
 
 const BLOCKERS = {};
@@ -138,7 +156,7 @@ const state = {
   player: { x: 50, y: 52 },
   keys: new Set(),
   stepFrame: 0,
-  stepClock: 0,
+  lastStepAt: 0,
   lastDirection: "down",
   focusObject: null
 };
@@ -331,7 +349,7 @@ function makeObjects() {
 function buildWorld() {
   makeObjects();
   $("#playArea").insertAdjacentHTML("beforeend", `
-    <img class="player" id="player" src="${ASSET + LEVI.base + LEVI.idle}" alt="Levi" style="left:${state.player.x}%;top:${state.player.y}%">
+    <img class="player" id="player" src="${ASSET + LEVI.base + LEVI.idle}" data-sprite="${LEVI.idle}" alt="Levi" style="left:${state.player.x}%;top:${state.player.y}%">
     <div class="interaction-prompt" id="interactionPrompt">Klik benda, lalu gosok dengan alat selama 2 detik.</div>
     <div class="touch-controls">
       <button class="up" data-key="ArrowUp" type="button">UP</button>
@@ -739,14 +757,27 @@ function hitsBlocker(x, y) {
 }
 
 function leviSpriteFor(direction, moving) {
+  if (!moving) return LEVI.idleByDirection[direction] || LEVI.idle;
   const sprite = LEVI[direction] || LEVI.idle;
   if (Array.isArray(sprite)) {
-    return sprite[moving ? state.stepFrame % sprite.length : 0];
+    return sprite[state.stepFrame % sprite.length];
   }
   return sprite;
 }
 
-function movementLoop() {
+function preloadLeviSprites() {
+  const files = new Set([LEVI.idle]);
+  Object.values(LEVI.idleByDirection).forEach(file => files.add(file));
+  ["down", "left", "up", "right"].forEach(direction => {
+    (LEVI[direction] || []).forEach(file => files.add(file));
+  });
+  files.forEach(file => {
+    const image = new Image();
+    image.src = ASSET + LEVI.base + file;
+  });
+}
+
+function movementLoop(now = 0) {
   if (state.started && !state.finished) {
     let dx = 0;
     let dy = 0;
@@ -758,8 +789,9 @@ function movementLoop() {
     const player = $("#player");
     if (dx || dy) {
       const mag = Math.hypot(dx, dy);
-      const nextX = Math.max(3, Math.min(94, state.player.x + dx / mag * 0.42));
-      const nextY = Math.max(10, Math.min(88, state.player.y + dy / mag * 0.42));
+      const moveSpeed = 0.38;
+      const nextX = Math.max(3, Math.min(94, state.player.x + dx / mag * moveSpeed));
+      const nextY = Math.max(10, Math.min(88, state.player.y + dy / mag * moveSpeed));
       const canMoveX = !hitsBlocker(nextX, state.player.y);
       const canMoveY = !hitsBlocker(state.player.x, nextY);
       if (canMoveX) state.player.x = nextX;
@@ -768,16 +800,28 @@ function movementLoop() {
       player.style.top = `${state.player.y}%`;
       player.classList.add("moving");
       const direction = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "up" : "down");
+      const changedDirection = state.lastDirection !== direction;
       state.lastDirection = direction;
-      state.stepClock++;
-      if (state.stepClock % 16 === 0) state.stepFrame++;
+      if (changedDirection) {
+        state.stepFrame = 0;
+        state.lastStepAt = now;
+      } else if (!state.lastStepAt || now - state.lastStepAt >= 230) {
+        state.stepFrame++;
+        state.lastStepAt = now;
+      }
       const file = leviSpriteFor(direction, true);
-      if (!player.src.endsWith(file)) player.src = ASSET + LEVI.base + file;
+      if (player.dataset.sprite !== file) {
+        player.src = ASSET + LEVI.base + file;
+        player.dataset.sprite = file;
+      }
     } else {
       player.classList.remove("moving");
-      state.stepClock = 0;
+      state.lastStepAt = 0;
       const file = leviSpriteFor(state.lastDirection, false);
-      if (!player.src.endsWith(file)) player.src = ASSET + LEVI.base + file;
+      if (player.dataset.sprite !== file) {
+        player.src = ASSET + LEVI.base + file;
+        player.dataset.sprite = file;
+      }
     }
 
     $$(".task-object").forEach(object => object.classList.toggle("near", distanceTo(object) < 175));
@@ -885,6 +929,7 @@ function access() {
 access();
 document.addEventListener("pointerdown", ensureFullscreenFromSave, { once: true });
 document.addEventListener("keydown", ensureFullscreenFromSave, { once: true });
+preloadLeviSprites();
 render();
 buildWorld();
 setupBriefMentor();

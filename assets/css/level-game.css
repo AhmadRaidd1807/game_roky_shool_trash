@@ -1167,3 +1167,30 @@ body[data-level="5"] .room { background-image: url("../image/ASSET_GAMBAR_GAME_R
     height: 62px;
   }
 }
+
+.player {
+  width: auto;
+  height: clamp(150px, 20.4vh, 202px);
+  max-width: clamp(100px, 11.5vw, 158px);
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
+  transition: left .055s linear, top .055s linear, filter .15s ease;
+}
+
+.player.moving {
+  animation: leviWalkNew .32s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+
+@keyframes leviWalkNew {
+  to {
+    transform: translate(-50%, -50.9%) rotate(.22deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .player {
+    height: clamp(126px, 27vh, 166px);
+    max-width: clamp(82px, 22vw, 116px);
+  }
+}
